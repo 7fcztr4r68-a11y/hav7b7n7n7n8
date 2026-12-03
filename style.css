@@ -1,0 +1,623 @@
+/* ================= ШРИФТЫ ================= */
+@font-face {
+  font-family: 'Heathergreen';
+  src: url('fonts/Heathergreen.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display Medium';
+  src: url('fonts/SF-Pro-Display-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display Regular';
+  src: url('fonts/SF-Pro-Display-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display Ultralight';
+  src: url('fonts/SF-Pro-Display-Ultralight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ================= СБРОС И ПЕРЕМЕННЫЕ ================= */
+:root {
+  --color-white: #f7f7f7;
+  --color-accent: #FFA734;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #013230;
+  color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+/* ================= ПРЕЛОАДЕР ================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(180deg, #013230 0%, #0A4D4A 53%, #0E372D 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.preloader-logo {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.preloader-bar {
+  width: 180px;
+  height: 2px;
+  background: rgba(247, 247, 247, 0.16);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.preloader-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.25s ease-out;
+}
+
+/* ================= СКВОЗНЫЕ ФОНЫ (COVER НА ВЕСЬ ЭКРАН) ================= */
+.backgrounds {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  opacity: 0;
+  filter: blur(24px);
+  transform: scale(1.04);
+  will-change: opacity, filter, transform;
+}
+
+.bg-layer.active {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.bg-1 {
+  background: linear-gradient(180deg, #013230 0%, #0A4D4A 53%, #0E372D 100%);
+}
+
+.bg-2 {
+  background: url('img/2bg.png') center / cover no-repeat;
+}
+
+.bg-3 {
+  background: url('img/3bg.png') center / cover no-repeat;
+}
+
+/* ================= ЕДИНАЯ СЦЕНА 1728 × 1117 PX ================= */
+.viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  top: calc(50% - 558.5px);
+  left: calc(50% - 864px);
+  width: 1728px;
+  height: 1117px;
+  transform-origin: center center;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ================= ЛОГОТИП СВЕРХУ ПО ЦЕНТРУ ================= */
+.site-header {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  pointer-events: auto;
+}
+
+.logo-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.logo-btn:hover {
+  transform: scale(1.05);
+}
+
+.site-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ================= СКВОЗНЫЕ ЗЁРНА (BEAN 1–4) ================= */
+.beans-stage {
+  position: absolute;
+  inset: 0;
+  width: 1728px;
+  height: 1117px;
+  z-index: 20;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bean-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, filter, opacity;
+  transform-origin: center center;
+}
+
+.bean-parallax {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.bean-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* ================= КОНТЕЙНЕР СТРАНИЦ ВНУТРИ СЦЕНЫ ================= */
+.pages-layer {
+  position: absolute;
+  inset: 0;
+  width: 1728px;
+  height: 1117px;
+  z-index: 10;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.page.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ================= СТРАНИЦА 1 ================= */
+.p1-title {
+  position: absolute;
+  top: 122px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Heathergreen', sans-serif;
+  font-weight: 400;
+  font-size: 600px;
+  line-height: 0.82;
+  letter-spacing: 6px;
+  color: var(--color-white);
+  white-space: nowrap;
+  z-index: 10;
+  will-change: transform, opacity, filter;
+}
+
+.p1-bigcoffee {
+  position: absolute;
+  top: 215px;
+  left: 48%;
+  transform: translateX(-50%);
+  width: 790px;
+  height: auto;
+  object-fit: contain;
+  z-index: 16;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.p1-menu {
+  position: absolute;
+  top: 640px;
+  left: 50px;
+  list-style: none;
+  font-family: 'SF Pro Display Medium', -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--color-white);
+  z-index: 14;
+}
+
+.p1-menu li {
+  will-change: transform, opacity, filter;
+}
+
+.p1-best-beans {
+  position: absolute;
+  top: 640px;
+  left: 1506px;
+  font-family: 'SF Pro Display Medium', -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--color-white);
+  white-space: nowrap;
+  z-index: 14;
+  will-change: transform, opacity, filter;
+}
+
+/* Декоративные линии справа: SF-Pro-Display-Regular 32px, 21% opacity */
+.p1-lines {
+  position: absolute;
+  top: 10px;
+  left: 1777px;
+  width: 360px;
+  height: 360px;
+  font-family: 'SF Pro Display Regular', -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 0.92;
+  color: rgba(247, 247, 247, 0.21);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.p1-line-col {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.p1-line-col span {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.p1-line-col.col-1 {
+  top: 0px;
+  left: 8px;
+}
+
+.p1-line-col.col-2 {
+  top: 46px;
+  left: 112px;
+}
+
+.p1-line-col.col-3 {
+  top: -18px;
+  left: 210px;
+}
+
+.p1-line-col.col-4 {
+  top: 140px;
+  left: 158px;
+}
+
+/* ================= СТРАНИЦА 2 ================= */
+.p2-hand {
+  position: absolute;
+  top: -100px;
+  left: -190px;
+  width: 960px;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(13deg);
+  transform-origin: left center;
+  z-index: 14;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.p2-coffee {
+  position: absolute;
+  bottom: -80px;
+  right: 305px;
+  width: 470px;
+  height: auto;
+  object-fit: contain;
+  z-index: 15;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.p2-content {
+  position: absolute;
+  top: 676px;
+  left: 10px;
+  width: 880px;
+  z-index: 16;
+  will-change: transform, opacity;
+}
+
+.p2-heading {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.12;
+  color: var(--color-white);
+  margin-bottom: 26px;
+  will-change: transform, opacity, filter;
+}
+
+.p2-dashes {
+  font-family: 'SF Pro Display Regular', -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.09em;
+  line-height: 1.02;
+  color: rgba(247, 247, 247, 0.4);
+  white-space: nowrap;
+  margin-bottom: 18px;
+  will-change: transform, opacity, filter;
+}
+
+.p2-desc {
+  font-family: 'SF Pro Display Regular', -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.11em;
+  line-height: 1.02;
+  color: rgba(247, 247, 247, 0.4);
+  max-width: 860px;
+  will-change: transform, opacity, filter;
+}
+
+/* ================= СТРАНИЦЫ 3 И 4 ================= */
+.p3-vector-left {
+  position: absolute;
+  top: -200px;
+  left: -420px;
+  width: 720px;
+  height: auto;
+  object-fit: contain;
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.p3-vector-right {
+  position: absolute;
+  bottom: -300px;
+  right: -490px;
+  width: 960px;
+  height: auto;
+  object-fit: contain;
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.p3-title {
+  position: absolute;
+  top: 138px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Heathergreen', sans-serif;
+  font-weight: 400;
+  font-size: 300px;
+  line-height: 0.72;
+  text-align: center;
+  z-index: 12;
+  white-space: nowrap;
+}
+
+.p3-line-top,
+.p3-line-bottom {
+  display: block;
+  min-height: 216px;
+}
+
+.p3-line-bottom {
+  color: var(--color-white);
+}
+
+.p4-title {
+  position: absolute;
+  top: 625px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Heathergreen', sans-serif;
+  font-weight: 400;
+  font-size: 400px;
+  line-height: 0.72;
+  color: var(--color-white);
+  text-align: center;
+  z-index: 12;
+  white-space: nowrap;
+}
+
+/* Слоты фотографий на 3-й и 4-й страницах */
+.photo-slot {
+  position: absolute;
+  width: 405px;
+  height: 455px;
+  z-index: 14;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.photo-slot:hover {
+  z-index: 24;
+}
+
+.photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.photo-slot:hover .photo-img {
+  transform: scale(1.09);
+}
+
+.photo-p4 {
+  opacity: 0;
+}
+
+/* ================= СТРАНИЦА 5 ================= */
+.p5-street-label {
+  position: absolute;
+  top: 205px;
+  left: 235px;
+  font-family: 'SF Pro Display Ultralight', -apple-system, sans-serif;
+  font-weight: 200;
+  font-size: 48px;
+  line-height: 1.1;
+  color: var(--color-white);
+  z-index: 14;
+  will-change: transform, opacity, filter;
+}
+
+.p5-address {
+  position: absolute;
+  top: 205px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Heathergreen', sans-serif;
+  font-weight: 400;
+  font-size: 580px;
+  line-height: 0.85;
+  letter-spacing: 6px;
+  color: var(--color-white);
+  white-space: nowrap;
+  z-index: 14;
+  will-change: transform, opacity, filter;
+}
+
+.p5-find-us {
+  position: absolute;
+  top: 748px;
+  left: 730px;
+  font-family: 'SF Pro Display Ultralight', -apple-system, sans-serif;
+  font-weight: 200;
+  font-size: 48px;
+  line-height: 1.1;
+  color: var(--color-white);
+  white-space: nowrap;
+  z-index: 14;
+  will-change: transform, opacity, filter;
+}
+
+.p5-bottom-nav {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  z-index: 16;
+}
+
+.p5-nav-btn {
+  font-family: 'SF Pro Display Ultralight', -apple-system, sans-serif;
+  font-weight: 200;
+  font-size: 26px;
+  line-height: 1.1;
+  color: rgba(247, 247, 247, 0.27);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+.p5-nav-btn:hover {
+  color: rgba(247, 247, 247, 0.9);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/ico" href="./img/favico.ico">
+  <title>HAVE BEAN — любимый кофе</title>
+
+  <!-- Google Fonts: Unbounded Medium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Быстрый прелоадер -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner" id="preloaderInner">
+      <img src="img/logo.png" alt="" class="preloader-logo" />
+      <div class="preloader-bar"><span class="preloader-fill" id="preloaderFill"></span></div>
+    </div>
+  </div>
+
+  <!-- Сквозные фоны на весь экран (1: градиент, 2: 2bg.png, 3-5: 3bg.png) -->
+  <div class="backgrounds" aria-hidden="true">
+    <div class="bg-layer bg-1 active" id="bg-1"></div>
+    <div class="bg-layer bg-2" id="bg-2"></div>
+    <div class="bg-layer bg-3" id="bg-3"></div>
+  </div>
+
+  <!-- Внешний клипающий вьюпорт и единая масштабируемая сцена 1728 × 1117 -->
+  <main class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- Сквозной логотип сверху по центру -->
+      <header class="site-header">
+        <button type="button" class="logo-btn" id="logoHomeBtn" aria-label="На первую страницу">
+          <img src="img/logo.png" alt="HVSN" class="site-logo" />
+        </button>
+      </header>
+
+      <!-- Сквозные кофейные зёрна (bean1–bean4) в общей системе координат сцены -->
+      <div class="beans-stage" aria-hidden="true">
+        <div class="bean-wrapper" id="bean-1">
+          <div class="bean-parallax">
+            <img src="img/bean1.png" alt="" class="bean-inner" />
+          </div>
+        </div>
+        <div class="bean-wrapper" id="bean-2">
+          <div class="bean-parallax">
+            <img src="img/bean2.png" alt="" class="bean-inner" />
+          </div>
+        </div>
+        <div class="bean-wrapper" id="bean-3">
+          <div class="bean-parallax">
+            <img src="img/bean3.png" alt="" class="bean-inner" />
+          </div>
+        </div>
+        <div class="bean-wrapper" id="bean-4">
+          <div class="bean-parallax">
+            <img src="img/bean4.png" alt="" class="bean-inner" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Слой страниц внутри единой сцены -->
+      <div class="pages-layer">
+
+        <!-- ================= СТРАНИЦА 1 ================= -->
+        <section class="page page-1 is-active" id="page-1" aria-label="Страница 1">
+          <h1 class="p1-title" id="p1Title">
+            <span class="p1-word">КОФФФФФЕ</span><span class="p1-question accent">?</span>
+          </h1>
+
+          <img src="img/bigcoffee.png" alt="Стакан кофе с зёрнами" class="p1-bigcoffee" id="p1BigCoffee" />
+
+          <ul class="p1-menu" id="p1Menu">
+            <li>капучино</li>
+            <li>латте</li>
+            <li>раф</li>
+            <li>американо</li>
+            <li>эспрессо</li>
+          </ul>
+
+          <div class="p1-best-beans" id="p1BestBeans">лучшие зёрна</div>
+
+          <!-- Декоративные вертикальные линии справа (21% opacity, SF Pro Display Regular 32px) -->
+          <div class="p1-lines" id="p1Lines" aria-hidden="true">
+            <div class="p1-line-col col-1">
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>ㅤ</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>ㅤ</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>ㅤ</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>ㅤ</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>ㅤ</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>ㅤ</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+              <span>|</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СТРАНИЦА 2 ================= -->
+        <section class="page page-2" id="page-2" aria-label="Страница 2">
+          <img src="img/hand.png" alt="Рука" class="p2-hand" id="p2Hand" />
+          <img src="img/coffee.png" alt="Стакан кофе" class="p2-coffee" id="p2Coffee" />
+
+          <div class="p2-content" id="p2Content">
+            <h2 class="p2-heading" id="p2Heading">
+              у нас свои зёрна<br />
+              ...а у вас они в кружке
+            </h2>
+
+            <div class="p2-dashes" id="p2Dashes" aria-hidden="true">
+              ——— ——— ——— ——— ——— ——— ——— ——— ——— ——— ——— ———
+            </div>
+
+            <p class="p2-desc" id="p2Desc">
+              мы отбираем лучшие лоты высокогорной арабики напрямую с плантаций Эфиопии, обжариваем их малыми партиями и раскрываем чистый вкус в каждой чашке
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= СТРАНИЦЫ 3 И 4 (ОБЩАЯ СЦЕНА МОРФИНГА) ================= -->
+        <section class="page page-3-4" id="page-3-4" aria-label="Страницы 3 и 4">
+          <img src="img/vectorleft.svg" alt="" class="p3-vector-left" id="p3VectorLeft" />
+          <img src="img/vectorright.svg" alt="" class="p3-vector-right" id="p3VectorRight" />
+
+          <!-- Заголовок 3-й страницы (печатается и стирается по буквам) -->
+          <h2 class="p3-title" id="p3Title" aria-label="БОЛЬШИНСТВО выбрали нас">
+            <span class="p3-line-top accent" id="p3TypeTop"></span>
+            <span class="p3-line-bottom" id="p3TypeBottom"></span>
+          </h2>
+
+          <!-- Заголовок 4-й страницы (печатается внизу после стирания 3-й) -->
+          <h2 class="p4-title" id="p4Title" aria-label="А ТЫЫЫЫ?">
+            <span id="p4TypeText"></span>
+          </h2>
+
+          <!-- 3 слота фотографий, плавно переезжающих вверх и меняющихся с 3-й на 4-ю -->
+          <div class="photo-slot slot-left" id="photoSlotLeft">
+            <img src="img/porsche.png" alt="Porsche" class="photo-img photo-p3" id="photoP3Left" />
+            <img src="img/la.png" alt="LA" class="photo-img photo-p4" id="photoP4Left" />
+          </div>
+
+          <div class="photo-slot slot-center" id="photoSlotCenter">
+            <img src="img/macan.png" alt="Macan" class="photo-img photo-p3" id="photoP3Center" />
+            <img src="img/brutto.png" alt="Brutto" class="photo-img photo-p4" id="photoP4Center" />
+          </div>
+
+          <div class="photo-slot slot-right" id="photoSlotRight">
+            <img src="img/airport.png" alt="Airport" class="photo-img photo-p3" id="photoP3Right" />
+            <img src="img/erewhon.png" alt="Erewhon" class="photo-img photo-p4" id="photoP4Right" />
+          </div>
+        </section>
+
+        <!-- ================= СТРАНИЦА 5 ================= -->
+        <section class="page page-5" id="page-5" aria-label="Страница 5">
+          <div class="p5-street-label" id="p5StreetLabel">улица</div>
+          <h2 class="p5-address" id="p5Address">
+            <span class="p5-street-name">НОУЭЙАЙ</span> <span class="p5-street-num accent">7</span>
+          </h2>
+          <div class="p5-find-us" id="p5FindUs">ищи нас там</div>
+
+          <nav class="p5-bottom-nav" id="p5BottomNav" aria-label="Дополнительная навигация">
+            <a href="#blog" class="p5-nav-btn">блог</a>
+            <a href="#vacancies" class="p5-nav-btn">вакансии</a>
+            <a href="#partners" class="p5-nav-btn">партнерам</a>
+            <a href="#review" class="p5-nav-btn">оставить отзыв</a>
+          </nav>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
